@@ -1,13 +1,13 @@
 # Leetcode Database Easy Questions
 
-## [Leetcode 175: Combine Two Tables] (https://leetcode.com/problems/combine-two-tables/description/)
+## [Leetcode 175: Combine Two Tables](https://leetcode.com/problems/combine-two-tables/description/)
 ```
     SELECT Person.firstName, Person.lastName, Address.city, Address.state
     FROM Person
     LEFT JOIN Address ON Person.personId = Address.personId
 ```
 
-## [Leetcode 181: Employees Earning More Than Their Managers] (https://leetcode.com/problems/employees-earning-more-than-their-managers/description/)
+## [Leetcode 181: Employees Earning More Than Their Managers](https://leetcode.com/problems/employees-earning-more-than-their-managers/description/)
 ```
     SELECT employee.name AS Employee
     FROM Employee AS employee
