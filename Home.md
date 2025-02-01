@@ -1,6 +1,6 @@
 # Welcome **Ryan Chan's** Wiki!
 
-**Table of Content**
+**Table of Contents**
 - [Welcome **Ryan Chan's** Wiki!](#welcome-ryan-chans-wiki)
   - [LeetCode](#leetcode)
 
