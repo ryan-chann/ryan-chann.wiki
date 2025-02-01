@@ -6,6 +6,3 @@
 
 ## Coding
 * [Comments](https://github.com/ryan-chann/ryan-chann/wiki/Code-Comments)
-
-## Leetcode
-* [Leetcode Database Easy](https://github.com/ryan-chann/ryan-chann/wiki/Leetcode-Database-Easy)

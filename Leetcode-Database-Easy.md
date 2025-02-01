@@ -1,7 +1,7 @@
-# Leetcode Database Easy Questions
+# Leetcode Database
 
 **Table of Content**
-- [Leetcode Database Easy Questions](#leetcode-database-easy-questions)
+- [Leetcode Database](#leetcode-database)
   - [Leetcode 175: Combine Two Tables](#leetcode-175-combine-two-tables)
   - [Leetcode 181: Employees Earning More Than Their Managers](#leetcode-181-employees-earning-more-than-their-managers)
   - [Leetcode 182: Duplicate Emails](#leetcode-182-duplicate-emails)
