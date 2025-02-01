@@ -5,4 +5,4 @@
   - [LeetCode](#leetcode)
 
 ## LeetCode
-* [Leetcode Database](https://github.com/ryan-chann/ryan-chann/wiki/Leetcode-Database-Easy)
+* [Leetcode Database](https://github.com/ryan-chann/ryan-chann/wiki/Leetcode-Database)
