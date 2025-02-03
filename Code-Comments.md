@@ -26,6 +26,9 @@
         ...
     }
 
+4. **Add Contexts**
+   * To describe the code with more details such as why it is done in a specific manner.
+
 ## Best Practices
 1. Always place comments above the code they refer to, rather than inline
 2. Keep comments up to date with the code changes
