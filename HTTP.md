@@ -22,6 +22,10 @@
     - [2. Absolute Form (Used with Proxies)](#2-absolute-form-used-with-proxies)
     - [3. Authority Form (Used with CONNECT for Tunnels)](#3-authority-form-used-with-connect-for-tunnels)
     - [4. Asterisk Form (Used with OPTIONS for Server-Wide Requests)](#4-asterisk-form-used-with-options-for-server-wide-requests)
+  - [4.2. Pseudo-Headers](#42-pseudo-headers)
+    - [What Are Pseudo-Headers?](#what-are-pseudo-headers)
+    - [Pseudo-Headers in Requests](#pseudo-headers-in-requests)
+    - [Pseudo-Headers in Responses](#pseudo-headers-in-responses)
 
 # 1. Introduction
 
@@ -269,3 +273,92 @@ There are **four types of request targets** in HTTP, each serving a different pu
   OPTIONS * HTTP/1.1
   ```
   This asks the server about its supported capabilities **without targeting a specific resource**.
+
+## 4.2. Pseudo-Headers
+### What Are Pseudo-Headers?
+In `HTTP/1.x`, requests start with a start-line, which contains:
+   * The HTTP **method** (e.g., `GET`, `POST`)
+   * The **URL path** (e.g., `/index.html`)
+   * The **protocol version** (e.g., `HTTP/1.1`)
+
+Example of an `HTTP/1.1` request:
+```
+GET /index.html HTTP/1.1
+Host: example.com
+```
+In `HTTP/2`, instead of using a start-line, these elements are now represented as special header fields called pseudo-headers, which always start with a colon (:).
+
+### Pseudo-Headers in Requests
+HTTP/2 **requests** use the following pseudo-headers:
+<table>
+  <tr>
+    <th><b>Pseudo-Header</b></th>
+    <th><b>Purpose</b></th>
+    <th><b>Example</b></th>
+  </tr>
+
+  <tr>
+    <td><code>:method</code></td>
+    <td>The HTTP method</td>
+    <td><code>:method: GET</code></td>
+  </tr>
+
+  <tr>
+    <td><code>:scheme</code></td>
+    <td>The protocol (HTTP/HTTPS)</td>
+    <td><code>:scheme: https</code></td>
+  </tr>
+
+  <tr>
+    <td><code>:authority</code></td>
+    <td>The domain and port (like <code>Host</code> in HTTP/1.1)</td>
+    <td><code>:authority: www.example.com</code></td>
+  </tr>
+
+  <tr>
+    <td><code>:path</code></td>
+    <td>The URL path and query parameters</td>
+    <td><code>:path: /index.html?query=1</code></td>
+  </tr>
+</table>
+
+**Example HTTP/2 Request (Readable Form)**
+```
+:method: GET
+:path: /
+:scheme: https
+:authority: www.example.com
+accept: */*
+accept-encoding: gzip, deflate
+user-agent: nghttp2/1.61.0
+```
+**This is functionally the same as an HTTP/1.1 request**, but now formatted as headers instead of a separate request line.
+
+### Pseudo-Headers in Responses
+For **HTTP/2 responses**, there is only **one pseudo-header**:
+<table>
+  <tr>
+    <th><b>Pseudo-Header</b></th>
+    <th><b>Purpose</b></th>
+    <th><b>Example</b></th>
+  </tr>
+
+  <tr>
+    <td><code>:status</code></td>
+    <td>The response status code</td>
+    <td><code>:status: 200</code></td>
+  </tr>
+</table>
+
+**Example HTTP/2 Response (Readable Form)**
+```
+:status: 200
+content-encoding: gzip
+age: 112721
+cache-control: max-age=604800
+content-type: text/html; charset=UTF-8
+date: Fri, 13 Sep 2024 12:56:07 GMT
+etag: "3147526947+gzip"
+```
+
+Just like in HTTP/1.1, this tells the client **the response was successful** (`200 OK`) and includes metadata like caching rules, encoding, and content type.
