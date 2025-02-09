@@ -22,6 +22,7 @@
 * Servers must ensure that **successful requests** reflect the expected changes (e.g., a "DELETE" request should actually remove a resource).
 * However, since multiple clients can interact with a server simultaneously, **changes might not be immediately visible to all clients.**
 
+
 # History & Evolution
 ## The Birth of HTTP (1990) - HTTP/0.9
 The **first version of HTTP**, introduced by **Tim Berners-Lee** at CERN, was a **very simple protocol**:
