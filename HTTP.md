@@ -13,6 +13,8 @@
 - [HTTP Semantics](#http-semantics)
   - [The Uniform Interface: How HTTP Works](#the-uniform-interface-how-http-works)
   - [HTTP Messages: Requests and Responses](#http-messages-requests-and-responses)
+    - [(A) Request Messages (Client to Server)](#a-request-messages-client-to-server)
+    - [(B) Response Messages (Server to Client)](#b-response-messages-server-to-client)
   - [HTTP Semantics Components](#http-semantics-components)
 
 # Introduction
@@ -103,13 +105,13 @@ HTTP provides a **consistent way** to interact with **any type of resource**, re
 * The **client examines the response** to determine what to do next.
 
 ## HTTP Messages: Requests and Responses
-##(A) Request Messages (Client to Server)
+### (A) Request Messages (Client to Server)
 A request message consists of:
     1️. **A request line** – Specifies the HTTP method (`GET`, `POST`, etc.), the target resource (URL), and the HTTP version.
     2️. **Headers** – Provide metadata like content type, authentication, and caching instructions.
     3️. **Optional body** – Contains data for methods like `POST` and `PUT`.
 
-##(B) Response Messages (Server to Client)
+### (B) Response Messages (Server to Client)
 A response message consists of:
     1. **A status line** – Includes an **HTTP status code** (`200 OK`, `404 Not Found`, etc.).
     2️. **Headers** – Provide additional metadata like content type, caching info, and cookies.
