@@ -18,6 +18,10 @@
   - [3.3. HTTP Semantics Components](#33-http-semantics-components)
 - [4. HTTP Messages](#4-http-messages)
   - [4.1. Understanding HTTP Request Targets](#41-understanding-http-request-targets)
+    - [1. Origin Form(Most Common)](#1-origin-formmost-common)
+    - [2. Absolute Form (Used with Proxies)](#2-absolute-form-used-with-proxies)
+    - [3. Authority Form (Used with CONNECT for Tunnels)](#3-authority-form-used-with-connect-for-tunnels)
+    - [4. Asterisk Form (Used with OPTIONS for Server-Wide Requests)](#4-asterisk-form-used-with-options-for-server-wide-requests)
 
 # 1. Introduction
 
@@ -187,7 +191,7 @@ This is useful for **APIs** that support multiple formats.
 When a client sends an HTTP request, it must specify** what resource** it wants to access. This is done using the **request target**, which tells the server which page, API, or resource the client is requesting.
 
 There are **four types of request targets** in HTTP, each serving a different purpose:
-1. **Origin Form(Most Common)**
+### 1. Origin Form(Most Common)
    * **What is it?**
      * The request target is an **absolute path** (the part of the URL after the domain).
      * It can include a **query string** (e.g., `?key=value`).
@@ -202,7 +206,7 @@ There are **four types of request targets** in HTTP, each serving a different pu
   ```
   Here, the server **combines** the path `/en-US/docs/Web/HTTP/Messages` with the `Host: developer.mozilla.org` to determine the full request.
 
-2. **Absolute Form (Used with Proxies)**
+### 2. Absolute Form (Used with Proxies)
   * **What is it?**
      * The request target is a **full URL**, including the scheme (`https://`), domain, and path.
      * The Host header **is not needed** because the target already includes the domain.
@@ -216,7 +220,7 @@ There are **four types of request targets** in HTTP, each serving a different pu
   ```
   This is how a proxy server knows where to forward the request.
 
-3. **Authority Form (Used with CONNECT for Tunnels)**
+### 3. Authority Form (Used with CONNECT for Tunnels)
   * **What is it?**
      * The request target consists **only of the domain and port** (no path, no scheme).
    * **When is it used?**
@@ -228,7 +232,7 @@ There are **four types of request targets** in HTTP, each serving a different pu
   ```
   This tells the proxy to create a secure tunnel to `developer.mozilla.org` on port **443** (HTTPS).
 
-4. Asterisk Form (Used with OPTIONS for Server-Wide Requests)
+### 4. Asterisk Form (Used with OPTIONS for Server-Wide Requests)
   * **What is it?**
      * The request target is just `*` (an asterisk).
      * It **does not refer to a specific resource**, but to the **entire server**.
