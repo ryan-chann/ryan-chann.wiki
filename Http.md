@@ -1,3 +1,16 @@
+**Table of Contents**
+- [Introduction](#introduction)
+  - [HTTP is Stateless and General-Purpose](#http-is-stateless-and-general-purpose)
+  - [HTTP Hides Service Implementation Details](#http-hides-service-implementation-details)
+  - [HTTP Supports Intermediaries (Proxies \& Gateways)](#http-supports-intermediaries-proxies--gateways)
+  - [HTTP Defines Communication, Not Internal Behavior](#http-defines-communication-not-internal-behavior)
+- [History \& Evolution](#history--evolution)
+  - [The Birth of HTTP (1990) - HTTP/0.9](#the-birth-of-http-1990---http09)
+  - [The Expansion of HTTP (1996) – HTTP/1.0](#the-expansion-of-http-1996--http10)
+  - [The Standardization of HTTP (1997, revised in 1999 and 2014) - HTTP/1.1](#the-standardization-of-http-1997-revised-in-1999-and-2014---http11)
+  - [The Shift to Performance (2015) – HTTP/2](#the-shift-to-performance-2015--http2)
+  - [The Future of HTTP (2022) – HTTP/3](#the-future-of-http-2022--http3)
+
 # Introduction
 
 ## HTTP is Stateless and General-Purpose
@@ -21,7 +34,7 @@
 * HTTP only **defines how messages are structured and interpreted**—it does not dictate how a server internally processes them.
 * Servers must ensure that **successful requests** reflect the expected changes (e.g., a "DELETE" request should actually remove a resource).
 * However, since multiple clients can interact with a server simultaneously, **changes might not be immediately visible to all clients.**
-
+</br>
 
 # History & Evolution
 ## The Birth of HTTP (1990) - HTTP/0.9
