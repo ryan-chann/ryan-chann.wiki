@@ -171,7 +171,6 @@ A resource may have **multiple representations** (e.g., HTML, JSON, XML), and co
    ```
    Accept: application/json
    ```
-   </br>
    * The server **chooses the best match** and sends it in the response:
    ```
    Content-Type: application/json
