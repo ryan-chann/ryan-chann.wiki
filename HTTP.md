@@ -107,15 +107,15 @@ HTTP provides a **consistent way** to interact with **any type of resource**, re
 ## HTTP Messages: Requests and Responses
 ### (A) Request Messages (Client to Server)
 A request message consists of:
-    1️. **A request line** – Specifies the HTTP method (`GET`, `POST`, etc.), the target resource (URL), and the HTTP version.
-    2️. **Headers** – Provide metadata like content type, authentication, and caching instructions.
-    3️. **Optional body** – Contains data for methods like `POST` and `PUT`.
+1. **A request line** – Specifies the HTTP method (`GET`, `POST`, etc.), the target resource (URL), and the HTTP version.
+2. **Headers** – Provide metadata like content type, authentication, and caching instructions.
+3. **Optional body** – Contains data for methods like `POST` and `PUT`.
 
 ### (B) Response Messages (Server to Client)
 A response message consists of:
-    1. **A status line** – Includes an **HTTP status code** (`200 OK`, `404 Not Found`, etc.).
-    2️. **Headers** – Provide additional metadata like content type, caching info, and cookies.
-    3️. **Optional body** – Contains the requested resource (HTML, JSON, an image, etc.).
+1. **A status line** – Includes an **HTTP status code** (`200 OK`, `404 Not Found`, etc.).
+2. **Headers** – Provide additional metadata like content type, caching info, and cookies.
+3. **Optional body** – Contains the requested resource (HTML, JSON, an image, etc.).
 
 **Example Request (GET request for a webpage)**
 ```
