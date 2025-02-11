@@ -1,4 +1,3 @@
-# Connection Management
 ![HTTP 1 Connection](https://github.com/ryan-chann/ryan-chann/blob/main/assets/img/http1-connection.png)
 
 ## Short-Lived Connections (HTTP/1.0)
