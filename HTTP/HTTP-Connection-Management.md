@@ -1,3 +1,24 @@
+**Table of Contents**
+- [Short-Lived Connections (HTTP/1.0)](#short-lived-connections-http10)
+- [Persistent Connections (HTTP/1.1)](#persistent-connections-http11)
+- [HTTP Pipelining (HTTP/1.1)](#http-pipelining-http11)
+- [Hop-by-Hop vs End-to-End](#hop-by-hop-vs-end-to-end)
+- [HTTP Stream](#http-stream)
+  - [How Do Streams Work in HTTP/2 and HTTP/3?](#how-do-streams-work-in-http2-and-http3)
+  - [Streams in QUIC (HTTP/3)](#streams-in-quic-http3)
+  - [Real-World Example of Streams](#real-world-example-of-streams)
+- [HTTP Multiplexing (HTTP/2)](#http-multiplexing-http2)
+- [Server Push (HTTP/2)](#server-push-http2)
+  - [How HTTP/2 Server Push Works](#how-http2-server-push-works)
+  - [Real-World Example with `curl`](#real-world-example-with-curl)
+  - [Benefits of HTTP/2 Server Push](#benefits-of-http2-server-push)
+  - [When to Use (and NOT to Use) Server Push](#when-to-use-and-not-to-use-server-push)
+  - [How to Implement Server Push](#how-to-implement-server-push)
+- [QUIC – Quick UDP Internet Connections (HTTP/3)](#quic--quick-udp-internet-connections-http3)
+  - [How Does QUIC Work?](#how-does-quic-work)
+
+
+
 ![HTTP 1 Connection](https://github.com/ryan-chann/ryan-chann/blob/main/assets/img/http1-connection.png)
 
 ## Short-Lived Connections (HTTP/1.0)
