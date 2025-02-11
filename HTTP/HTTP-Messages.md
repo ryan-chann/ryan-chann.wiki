@@ -1,6 +1,4 @@
-# 4. HTTP Messages
-
-## 4.1. Understanding HTTP Request Targets
+## Understanding HTTP Request Targets
 When a client sends an HTTP request, it must specify** what resource** it wants to access. This is done using the **request target**, which tells the server which page, API, or resource the client is requesting.
 
 There are **four types of request targets** in HTTP, each serving a different purpose:
