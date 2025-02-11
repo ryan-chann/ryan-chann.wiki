@@ -60,7 +60,7 @@ There are **four types of request targets** in HTTP, each serving a different pu
   ```
   This asks the server about its supported capabilities **without targeting a specific resource**.
 
-## 4.2. Pseudo-Headers
+## 2. Pseudo-Headers
 ### What Are Pseudo-Headers?
 In `HTTP/1.x`, requests start with a start-line, which contains:
    * The HTTP **method** (e.g., `GET`, `POST`)
