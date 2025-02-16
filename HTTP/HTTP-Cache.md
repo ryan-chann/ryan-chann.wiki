@@ -12,6 +12,13 @@ HTTP caching is a mechanism that stores copies of responses to improve the speed
   - [Example of Heuristic Caching](#example-of-heuristic-caching)
   - [Why is Heuristic Caching Important?](#why-is-heuristic-caching-important)
   - [How to Prevent Heuristic Caching?](#how-to-prevent-heuristic-caching)
+- [Fresh and Stale HTTP Cache Based on Age and Expiry](#fresh-and-stale-http-cache-based-on-age-and-expiry)
+  - [Fresh vs. Stale Cache](#fresh-vs-stale-cache)
+  - [How Age Determines Cache Freshness](#how-age-determines-cache-freshness)
+  - [How `Age` is Communicated in Shared Caches](#how-age-is-communicated-in-shared-caches)
+  - [`Expires` vs `max-age`: Which One to Use?](#expires-vs-max-age-which-one-to-use)
+    - [1. `Expires` (Used in HTTP/1.0 – Absolute Expiry Date)](#1-expires-used-in-http10--absolute-expiry-date)
+    - [2. `max-age` (Preferred in HTTP/1.1 – Relative Expiry)](#2-max-age-preferred-in-http11--relative-expiry)
 
 ## Why is Caching Important?
 1. **Improved Performance** – Cached responses reduce latency, meaning faster page loads.
@@ -125,3 +132,69 @@ To ensure caching behavior is **fully controlled**, always include **explicit ca
     ```
     Cache-Control: must-revalidate
     ```
+## Fresh and Stale HTTP Cache Based on Age and Expiry
+### Fresh vs. Stale Cache
+In HTTP caching, stored responses have two states:
+* Fresh: The cache is still valid and can be used directly.
+* Stale: The cache has expired and needs to be revalidated with the origin server.
+
+The key factor that determines freshness is **age**.
+
+### How Age Determines Cache Freshness
+* **Age** in HTTP caching refers to **the time elapsed since the response was generated** by the server.
+* Similar to TTL (Time-To-Live) in other caching mechanisms.
+* Defined in HTTP headers to control how long content can be served from the cache.
+
+**Example HTTP Response with** `max-age`
+```
+HTTP/1.1 200 OK
+Content-Type: text/html
+Content-Length: 1024
+Date: Tue, 22 Feb 2022 22:22:22 GMT
+Cache-Control: max-age=604800  # 7 days (604800 seconds)
+```
+
+**How Freshness Works in This Case:**
+* The response is **fresh** for **7 days** from `22 Feb 2022, 22:22:22 GMT`.
+* After 7 days, it becomes **stale** and requires revalidation.
+
+### How `Age` is Communicated in Shared Caches
+When a **shared cache** (like a CDN) serves a cached response, it includes an `Age` header to indicate how long it has been stored.
+
+**Example: A Cached Response Stored for 1 Day**
+```
+HTTP/1.1 200 OK
+Content-Type: text/html
+Content-Length: 1024
+Date: Tue, 22 Feb 2022 22:22:22 GMT
+Cache-Control: max-age=604800  # Cache for 7 days
+Age: 86400  # 1 day (86400 seconds) has passed
+```
+**Client's View of the Freshness:**
+* `max-age` is **604800 seconds** (7 days).
+* `Age` is **86400 seconds** (1 day).
+* Remaining fresh time = **604800 - 86400 = 518400 seconds** (6 days).
+
+The client **does not need to request the server again** until the remaining time expires.
+
+### `Expires` vs `max-age`: Which One to Use?
+#### 1. `Expires` (Used in HTTP/1.0 – Absolute Expiry Date)
+* Specifies a fixed date and time when the cache expires.
+* Example:
+```
+Expires: Tue, 28 Feb 2022 22:22:22 GMT
+```
+* **Problems with `Expires`**:
+  * Parsing date formats is difficult.
+  * System clock manipulation can cause issues.
+  * Bugs in some implementations.
+
+#### 2. `max-age` (Preferred in HTTP/1.1 – Relative Expiry)
+* Defines freshness using **elapsed time** instead of an absolute date.
+```
+Cache-Control: max-age=604800  # Cache for 7 days
+```
+* **Advantages of** `max-age`:
+  * Easier to implement.
+  * Avoids clock synchronization issues.
+  * Takes precedence if both `Expires` and `max-age` are present.
