@@ -1,5 +1,18 @@
 HTTP caching is a mechanism that stores copies of responses to improve the speed and efficiency of future requests. When a client requests a resource, the cached version can be reused instead of making a new request to the origin server. This reduces latency, minimizes bandwidth usage, and decreases the server load.
 
+**Table of Contents**
+- [Why is Caching Important?](#why-is-caching-important)
+- [Types of HTTP Caches](#types-of-http-caches)
+  - [1. Private Cache](#1-private-cache)
+  - [2. Shared Caches](#2-shared-caches)
+    - [2.1. Proxy Caches](#21-proxy-caches)
+    - [2.2. Managed Caches](#22-managed-caches)
+- [Heuristic Caching](#heuristic-caching)
+  - [What is Heuristic Caching?](#what-is-heuristic-caching)
+  - [Example of Heuristic Caching](#example-of-heuristic-caching)
+  - [Why is Heuristic Caching Important?](#why-is-heuristic-caching-important)
+  - [How to Prevent Heuristic Caching?](#how-to-prevent-heuristic-caching)
+
 ## Why is Caching Important?
 1. **Improved Performance** – Cached responses reduce latency, meaning faster page loads.
 2. **Reduced Server Load** – Fewer requests reach the origin server, reducing database queries and processing.
@@ -25,7 +38,7 @@ Cache-Control: private
 > **Note**: Just because a response has a cookie doesn’t mean it’s private. A server should explicitly specify `private` in caching rules if needed.
 
 ### 2. Shared Caches
-A **shared cache** sits between the client and server, allowing multiple users to benefit from cached responses. This improves **efficiency** by reducing redundant requests to the origin server. **Proxy servers enable shared cache by default but developers can choose to disable or modify the caching techniques.** Shared caches come in two forms:
+A **shared cache** sits between the client and server, allowing multiple users to benefit from cached responses. This improves **efficiency** by reducing redundant requests to the origin server. Shared caches come in two forms:
 
 #### 2.1. Proxy Caches
 * These are used by **network proxies** to reduce external traffic.
@@ -57,3 +70,57 @@ Cache-Control: no-store
 ```
 However, managed caches (like Varnish or service workers) can still store the response using their own logic. This doesn’t mean they’re violating HTTP caching rules—it just means the system has its own caching logic.
 > **CDN-Specific Headers**: Some CDNs use custom headers like `Surrogate-Control`, and there’s ongoing work to standardize a `CDN-Cache-Control` header.
+
+## Heuristic Caching
+HTTP was designed to **cache as much as possible** to improve performance and reduce unnecessary requests to the server. Even if a response does **not** include explicit caching directives (`Cache-Control` or `Expires`), some responses can still be **stored and reused** based on heuristic caching.
+
+### What is Heuristic Caching?
+Heuristic caching is a method where a client (like a browser) **guesses how long to store and reuse a cached response** when no explicit caching policy is provided.
+
+It works by analyzing existing metadata in the response, such as:
+* `Last-Modified` – The date the resource was last changed.
+* `Date` – The date when the response was sent.
+
+If no `Cache-Control` or `Expires` header is present, **the client assumes the content is still valid** based on a heuristic rule.
+
+### Example of Heuristic Caching
+Consider this HTTP response from a server:
+```
+HTTP/1.1 200 OK
+Content-Type: text/html
+Content-Length: 1024
+Date: Tue, 22 Feb 2022 22:22:22 GMT
+Last-Modified: Tue, 22 Feb 2021 22:22:22 GMT
+
+<!doctype html>
+<html>
+...
+```
+* The **response does NOT include** a `Cache-Control` or `Expires` header.
+* The `Last-Modified` date indicates the content **hasn’t changed in a year**.
+* The client assumes the content **is still fresh** and decides to cache it.
+
+**How Long Will It Be Cached?**
+The HTTP specification **recommends caching it for 10% of its age** at the time of storage.
+* If the content was **last modified 1 year ago**, the cache might keep it for **0.1 years (~36.5 days)** before revalidating.
+* After this time, the client may send a **conditional request** to check if the content has changed.
+
+### Why is Heuristic Caching Important?
+* It **reduces unnecessary server requests**, improving load times.
+* It was useful **before** `Cache-Control` **became widely adopted**.
+* It still applies to **older web pages** or poorly configured servers.
+
+### How to Prevent Heuristic Caching?
+To ensure caching behavior is **fully controlled**, always include **explicit cache headers**, like:
+* To prevent caching entirely:
+    ```
+    Cache-Control: no-store
+    ```
+* To set an exact expiration time:
+    ```
+    Cache-Control: max-age=86400  # (Caches for 1 day)
+    ```
+* To force revalidation before reuse:
+    ```
+    To force revalidation before reuse
+    ```
