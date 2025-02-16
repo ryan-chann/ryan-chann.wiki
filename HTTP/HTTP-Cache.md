@@ -101,6 +101,7 @@ Last-Modified: Tue, 22 Feb 2021 22:22:22 GMT
 * The client assumes the content **is still fresh** and decides to cache it.
 
 **How Long Will It Be Cached?**
+
 The HTTP specification **recommends caching it for 10% of its age** at the time of storage.
 * If the content was **last modified 1 year ago**, the cache might keep it for **0.1 years (~36.5 days)** before revalidating.
 * After this time, the client may send a **conditional request** to check if the content has changed.
