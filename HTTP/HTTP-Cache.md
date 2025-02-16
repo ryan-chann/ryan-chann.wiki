@@ -123,5 +123,5 @@ To ensure caching behavior is **fully controlled**, always include **explicit ca
     ```
 * To force revalidation before reuse:
     ```
-    To force revalidation before reuse
+    Cache-Control: must-revalidate
     ```
