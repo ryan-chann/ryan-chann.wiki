@@ -6,7 +6,7 @@ HTTP caching is a mechanism that stores copies of responses to improve the speed
 3. **Lower Bandwidth Usage** – Clients retrieve data from a cache instead of downloading the same content repeatedly.
 
 ## Types of HTTP Caches
-![Type of HTTP Caches](https://github.com/ryan-chann/ryan-chann/blob/main/assets/type-of-cache.svg)
+![Type of HTTP Caches](https://github.com/ryan-chann/ryan-chann/blob/main/assets/img/type-of-cache.svg)
 In HTTP caching, there are two main types of caches: **private caches** and **shared caches**. These caches improve performance by storing responses and reusing them for future requests, reducing the load on the origin server and improving response times.
 
 ### 1. Private Cache
