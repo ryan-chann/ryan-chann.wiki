@@ -18,3 +18,4 @@
 * [3. Semantics](https://github.com/ryan-chann/ryan-chann/wiki/HTTP-Semantics)
 * [4. Messages](https://github.com/ryan-chann/ryan-chann/wiki/HTTP-Messages)
 * [5. Connection Management](https://github.com/ryan-chann/ryan-chann/wiki/HTTP-Connection-Management)
+* [6. HTTP Cache](https://github.com/ryan-chann/ryan-chann/wiki/HTTP-Cache)
